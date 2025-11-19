@@ -1,16 +1,94 @@
-# qr_code
+# 📱 QR Code Generator App (Flutter + GetX)
 
-A new Flutter project.
+Aplikasi Flutter untuk membuat dan mengcustom QR Code dengan warna,
+border, dan logo di tengah. Mendukung **Bluetooth Thermal Printer**
+untuk mencetak QR code langsung dari aplikasi.
 
-## Getting Started
+## 🚀 Fitur Utama
 
-This project is a starting point for a Flutter application.
+-   ✔️ Generate QR Code dari teks atau URL\
+-   ✔️ Custom warna QR\
+-   ✔️ Custom warna background\
+-   ✔️ Border QR\
+-   ✔️ Menambahkan logo di tengah QR\
+-   ✔️ Menyimpan QR sebagai gambar\
+-   ✔️ Mencetak QR menggunakan **Bluetooth Thermal Printer**\
+-   ✔️ State management menggunakan **GetX**\
+-   ✔️ UI modern dan minimalis
 
-A few resources to get you started if this is your first Flutter project:
+## 📦 Tech Stack
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+-   Flutter (3.x)\
+-   GetX\
+-   qr_flutter\
+-   blue_thermal_printer\
+-   google_fonts\
+-   image_picker
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 📁 Struktur Folder
+
+    lib/
+     ├── app/
+     │   ├── modules/
+     │   │   └── home/
+     │   │        ├── controllers/
+     │   │        │     └── home_controller.dart
+     │   │        ├── views/
+     │   │        │     └── home_view.dart
+     │   │        └── widgets/
+     │   │              └── qr_preview.dart
+     │   └── routes/
+     │         └── app_pages.dart
+     └── main.dart
+
+## 🔧 Instalasi & Setup
+
+### 1️⃣ Clone repo
+
+``` bash
+git clone https://github.com/username/qr_generator.git
+cd qr_generator
+```
+
+### 2️⃣ Install dependencies
+
+``` bash
+flutter pub get
+```
+
+### 3️⃣ Jalankan aplikasi
+
+``` bash
+flutter run
+```
+
+## 📸 Tampilan UI
+
+Tambahkan screenshot sesuai kebutuhan.
+
+## 🧩 Contoh Code QR
+
+``` dart
+QrImage(
+  data: controller.text.value,
+  version: QrVersions.auto,
+  size: 220,
+  foregroundColor: controller.qrColor.value,
+  embeddedImage: controller.logoImage.value,
+  embeddedImageStyle: QrEmbeddedImageStyle(
+    size: Size(50, 50),
+  ),
+);
+```
+
+## 🖨️ Print Bluetooth Thermal
+
+``` dart
+bluetooth.printImage(pathQrImage);
+bluetooth.printNewLine();
+bluetooth.paperCut();
+```
+
+## 📜 Lisensi
+
+MIT License © 2025
